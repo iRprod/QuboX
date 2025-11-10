@@ -1,0 +1,21 @@
+name = "marketplace-bot-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-27"
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[env.development]
+vars = { ENVIRONMENT = "development" }
+
+# D1 Database (для watchlist)
+[[d1_databases]]
+binding = "DB"
+database_name = "marketplace-bot-db"
+database_id = "" # Заполнить после создания БД через wrangler
+
+# Переменные окружения (секреты)
+# [env.production.vars]
+# TELEGRAM_BOT_TOKEN = "your-token"
+# TELEGRAM_BOT_SECRET = "your-secret"
+

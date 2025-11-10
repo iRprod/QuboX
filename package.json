@@ -1,0 +1,23 @@
+{
+  "name": "marketplace-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketplace Bot - Telegram Mini App для сравнения товаров на маркетплейсах",
+  "scripts": {
+    "dev": "pnpm --filter miniapp dev",
+    "build": "pnpm --filter miniapp build",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}
+

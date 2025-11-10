@@ -1,0 +1,7 @@
+{
+  "extends": ["@marketplace-bot/config/.eslintrc.json"],
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  }
+}
+

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Marketplace Bot - сравнивайте цены на товары на всех популярных маркетплейсах. Находите самые дешевые, быстрые и надежные предложения.">
+    <title>Marketplace Bot - Сравнение цен на маркетплейсах</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            width: 32px;
+            text-align: center;
+        }
+        
+        .telegram-button {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-button:hover {
+            background: #006ba3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        .telegram-button:active {
+            transform: translateY(0);
+        }
+        
+        .disclaimer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+        
+        .disclaimer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .disclaimer a:hover {
+            text-decoration: underline;
+        }
+        
+        .markets {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .market-tag {
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🤖</div>
+        <h1>Marketplace Bot</h1>
+        <p class="subtitle">
+            Сравнивайте цены на товары на всех популярных маркетплейсах.<br>
+            Находите самые дешевые, быстрые и надежные предложения.
+        </p>
+        
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">💰</span>
+                <span>Самые низкие цены на всех маркетплейсах</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <span>Быстрая доставка в ваш регион</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">✅</span>
+                <span>Официальные магазины и проверенные продавцы</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <span>Отслеживание падения цен с уведомлениями</span>
+            </div>
+        </div>
+        
+        <div class="markets">
+            <span class="market-tag">Wildberries</span>
+            <span class="market-tag">Ozon</span>
+            <span class="market-tag">Яндекс.Маркет</span>
+            <span class="market-tag">СберМегаМаркет</span>
+            <span class="market-tag">KazanExpress</span>
+            <span class="market-tag">Lamoda</span>
+        </div>
+        
+        <a href="https://t.me/your_bot_username/marketplace" class="telegram-button" target="_blank">
+            🚀 Открыть в Telegram
+        </a>
+        
+        <div class="disclaimer">
+            <p>
+                <strong>Партнёрская программа:</strong> Мы получаем комиссию с покупок, 
+                совершённых по нашим ссылкам. Это не влияет на цены для вас.
+            </p>
+            <p style="margin-top: 12px;">
+                <a href="/privacy.html">Политика приватности</a> | 
+                <a href="/terms.html">Условия использования</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

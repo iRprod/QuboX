@@ -1,0 +1,89 @@
+
+# .cursorrules — Marketplace Bot (Telegram Mini App)
+# Версия: 0.3 (06.11.2025)
+# Назначение: направлять Cursor AI при генерации/рефакторинге кода проекта.
+
+## HARD RULES (must follow)
+- Не делать серверный скрейп страниц маркетплейсов. Только deeplink‑поиск и данные со страницы, которую открыл пользователь (в будущем — в расширении).
+- Главный продукт: Telegram Mini App (React+Vite+TS, Telegram Web Apps SDK). Backend: **выбрать один** на MVP — FastAPI (Python 3.11+) ИЛИ Cloudflare Workers (TypeScript).
+- Реализовать 3 «умных варианта» выдачи: **cheap** (дешево), **fast** (быстро доставят по региону пользователя), **trusted** (официальный/высокий рейтинг).
+- Реализовать: генератор deeplink‑ссылок для WB/Ozon/Market/СберМега/KE/Lamoda с учётом региона и сортировок/фильтров; watchlist + Telegram‑алерты; trust‑hint v0 (светофор + краткое объяснение).
+- Всегда обращаться к MCP **context7** для документации и примеров кода по использованным библиотекам/SDK. Если context7 недоступен — явно описать попытку, причину и предложить фоллбек.
+
+## Контекст проекта
+- Продукт: Mini App + лёгкий backend (и позже — браузерное расширение как проф‑насадка).
+- Цель: быстро показывать, где выгоднее купить, без нарушения ToS, + отслеживать падение цен.
+- Площадки: Wildberries, Ozon, Яндекс.Маркет, СберМегаМаркет, KazanExpress, Lamoda. (+ Avito — тумблером)
+- Монетизация: официальные партнёрки (subid/aff_id в deeplink). Прозрачный дисклеймер.
+
+## Техстек и версии (предпочтительно)
+- Frontend: React 18+, Vite, TypeScript (strict), TailwindCSS (dark‑first), Zustand или Redux Toolkit (минимально).
+- Telegram: Web Apps SDK (инициализация, MainButton, BackButton, themeParams).
+- Backend: FastAPI (Python 3.11+) **или** Cloudflare Workers (TypeScript). Реляционная БД (Postgres / D1).
+- Хранение на клиенте: IndexedDB (Dexie) для watchlist/кэша.
+- Бот: aiogram / python‑telegram‑bot (webhooks).
+- Тесты: Playwright (e2e mini‑app), Pytest (backend).
+- Инструменты: ESLint+Prettier, Black+Ruff, pnpm workspaces (mono‑repo).
+
+## Структура mono‑repo (рекомендуется)
+/apps/miniapp        # фронтенд Telegram WebApp
+/apps/api            # backend (FastAPI ИЛИ Workers) — один вариант на MVP
+/packages/ui         # общие UI‑компоненты
+/packages/config     # tsconfig/eslint/tailwind
+/infra               # Docker, CI, Terraform/Cloudflare (минимум)
+/docs                # схемы API, заметки, решения
+
+## Фичи MVP (фиксировать приориты)
+- Генератор deeplink (6 площадок) + параметр region.
+- 3 карточки‑варианта: **cheap/fast/trusted** (с набором кнопок площадок).
+- Watchlist: сохранить (query, variant, markets, thresholdPct, region); алерты в Telegram.
+- Trust‑hint v0: светофор + «почему» (1 строка).
+- Настройки: регион/валюта, порог по умолчанию, включённые площадки.
+
+## Deeplink‑шаблоны (encodeURIComponent!)
+- WB:          https://www.wildberries.ru/catalog/0/search.aspx?search={query}
+- Ozon:        https://www.ozon.ru/search/?text={query}
+- Market:      https://market.yandex.ru/search?text={query}
+- СберМега:    https://megamarket.ru/catalog/?q={query}
+- KazanExpress:https://kazanexpress.ru/search?query={query}
+- Lamoda:      https://www.lamoda.ru/catalogsearch/result/?q={query}
+- Avito (opt): https://www.avito.ru/all?q={query}
+
+## Variant‑логика (в конфиге; проверять руками URL‑фильтры)
+- cheap: сортировка цена ↑, без ускоренных доставок; region=user.
+- fast: фильтры экспресс/доставка завтра/самовывоз (если есть); region=user.
+- trusted: официальный магазин/высокий рейтинг/много отзывов (если есть пресеты/параметры в URL).
+
+## API‑контракты (черновик)
+POST /auth/telegram              -> body: initData; resp: { token }
+GET  /deeplinks?query&variant    -> resp: [{ market, url }]
+POST /watchlist                  -> body: { query, variant, markets, thresholdPct, region }
+DELETE /watchlist/{id}
+POST /alerts/test                -> dev‑кнопка «проверка доставки сообщений»
+
+## Code Style
+- TS: "strict": true; алиасы @/utils, @/components; React FC + hooks, без классов.
+- Сетевые вызовы: fetch с zod‑валидацией; ошибки — в лог и тост.
+- Python: pydantic‑модели, роуты разделами, структурированные json‑логи.
+- Коммиты (Conventional): feat/fix/chore/docs/refactor/perf/test.
+
+## UX‑принципы
+- Dark‑first, 3 экрана максимум: Главный → Мои отслеживания → Настройки.
+- На главном сразу 3 карточки (cheap/fast/trusted) и кнопка «Отслеживать».
+- Trust‑hint всегда с одной явной причиной («оф. магазин», «ниже медианы >25%», и т.д.).
+
+## Тесты / Definition of Done
+- e2e: «ввел запрос → кнопка Ozon открывает корректный URL (кодирование + пресет)» — зелёный.
+- /auth проверяет подпись initData (HMAC‑SHA256) — покрыт Pytest.
+- Линтеры/форматтеры — зелёные; README обновлён.
+
+## Ограничения и запреты
+- Никаких очередей/микросервисов/сложного биллинга в MVP.
+- Не изменять лицензии/политику приватности без задачи.
+- Секреты только через env; не коммитить.
+
+## MCP Context7 (обязательно)
+- Перед генерацией/рефакторингом кода, связанного с библиотеками/SDK, **обращаться к MCP context7** за актуальными доками/примером. Если нет — писать причину и фоллбек.
+- Рекомендуемое подключение (для человека): добавить `~/.cursor/mcp.json` с сервером `context7` и включить правило Auto‑attach для всего воркспейса.
+
+# Конец файла

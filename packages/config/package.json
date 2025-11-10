@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace-bot/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "tsconfig.json",
+  "files": [
+    "tsconfig.json",
+    "tsconfig.base.json",
+    ".eslintrc.json",
+    "tailwind.config.js",
+    "postcss.config.js"
+  ]
+}
+
