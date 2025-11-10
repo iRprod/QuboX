@@ -52,6 +52,10 @@ app.include_router(auth_route.router)
 app.include_router(deeplinks_route.router)
 app.include_router(watchlist_route.router)
 
+# Подключаем роут для пользователей
+from routes import user_route
+app.include_router(user_route.router)
+
 
 # Health check endpoint
 @app.get("/", tags=["health"])
